@@ -1,31 +1,21 @@
 # Chapter 1: Apache Spark Architecture and Fundamentals
 
 ## What is Apache Spark? / Why Apache Spark? What problem does it solve?
-Apache Spark is a unified computing engine and a set of libraries for parallel data processing on a computer cluster.
+Apache Spark is an open source distributed processing engine. It splits the data into partition and process it in parallel across cluster in memory where possible with fault tolerance through lineage. Apache Spark is an unified computing engine and a set of libraries for parallel data processing on a computer cluster.
 
-## Meaning of "Unified"
-Spark is designed to support a wide range of workloads over the same computing engine. For example, Data Scientists, Data Analysts, and Data Engineers can all use the same platform for their data transformations or modeling.
-
-## Computing Engine vs. Storage
-Spark is limited to a computing engine; it does not store the data. Spark can connect with different data sources like HDFS, JDBC/ODBC, Azure storage, etc. Spark works with almost all data storage systems.
-
-## What are Libraries?
-Pre-built, standard packages provided by Spark to support common data tasks without having to write low-level code from scratch.
-
-## What is Parallel Data Processing?
-Breaking down large datasets into smaller chunks (partitions) and processing them simultaneously across multiple compute cores/nodes. Instead of running tasks sequentially on a single machine, operations are distributed so execution time is drastically reduced.
-
-## What is a Computer Cluster?
-A collection of interconnected independent computers (nodes) that work together as a single unified computing system.
-  • Driver Node: Coordinates tasks, maintains the Spark session, and plans job execution.
-  • Worker / Executor Nodes: Carry out actual computations and store cached data in memory or disk.
-  • Cluster Manager (e.g., YARN, Kubernetes, Mesos, or Standalone): Allocates and manages resources across the cluster.
+Spark remembers the steps (lineage) that created each partition. If an executor dies, Spark re-runs only those stepsfor the lost partitions instead of restarting the whole job.
 
 ## Why Apache Spark?
 
-Apache Spark is an engine for processing large datasets in parallel. Instead of doing all the work on one machine, Spark can divide data and computation across multiple machines in a cluster. It provides APIs for Python (PySpark), Scala, Java, and R, and supports batch processing, SQL, streaming, machine learning, and graph workloads.
+Apache Spark is an engine for processing large datasets in parallel. Instead of doing all the work on one machine, Spark can divide data and computation across multiple machines in a cluster. It provides APIs for Python (PySpark), Scala, Java, and R, They all build the same plans; Scala and Java run natively on the JVM,Python sends plans and runs UDFs in Python workers. It supports batch processing, SQL, streaming, machine learning, and graph workloads.
 
 Spark is useful when a dataset or workload is too large or slow to handle efficiently on one machine, or when several processing steps need to be composed and run in parallel. Spark is not automatically faster for every workload: startup, coordination, shuffles, and data size all matter.
+
+## What is PySpark?
+The Python API for Spark. You write Python, and Spark builds a plan and executes it on the JVM across the cluster.
+
+## Scale up vs scale out?
+Scale up means a bigger single machine; scale out means adding more normal machines. Spark is designed toscale out, which is cheaper and has no hard upper limit.
 
 ## Monolithic and distributed processing
 
@@ -38,6 +28,7 @@ Spark is useful when a dataset or workload is too large or slow to handle effici
 “Monolithic” describes how an application is organized or deployed; “distributed” describes where and how its work runs. A single-machine Spark run (`local` mode) is possible, but does not provide cluster-scale parallelism.
 
 ## Spark compared with MapReduce
+MapReduce writes intermediate results to disk between every step. Spark keeps intermediate data in memorywhere it can, plans the whole job as one graph and optimises it before running.
 
 Both Spark and Hadoop MapReduce can process data in parallel across a cluster. The main difference is the execution model:
 
@@ -48,7 +39,11 @@ Both Spark and Hadoop MapReduce can process data in parallel across a cluster. T
 | Multi-step workloads | Can avoid repeatedly rereading and rewriting data, especially when intermediate results are cached. | Chained steps commonly write intermediate results to storage between jobs. |
 | APIs | Includes DataFrame/SQL and other libraries as well as lower-level APIs. | Primarily the MapReduce programming model. |
 
-Spark does not eliminate disk I/O or replace every Hadoop component. It can read from and write to Hadoop-compatible storage, and it may spill data to disk when memory is insufficient. The advantage is often most noticeable in iterative or multi-stage workloads where intermediate data can be reused.
+## When would you choose Pandas over Spark?
+When data fits comfortably in one machine's memory (say under a few GB) and won't grow much. Pandas has nocluster start-up or scheduling cost, so small jobs finish faster and the code is simpler.
+
+## Your manager asks you to move a 30 MB daily CSV job from Pandas to Spark "because Spark is faster".What do you say?
+Measure first. At 30 MB, Spark's overhead likely makes it slower and more expensive. Move only if the data isexpected to grow to many GB, or the job must join with big tables already in the lakehouse.
 
 ## Core Spark concepts
 
