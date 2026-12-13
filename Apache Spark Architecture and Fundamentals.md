@@ -3,7 +3,7 @@
 ## What is Apache Spark?
 Apache Spark is an open source distributed processing engine. It splits the data into partition and process it in parallel across cluster in memory where possible with fault tolerance through lineage. Apache Spark is an unified computing engine and a set of libraries for parallel data processing on a computer cluster.
 
-Spark remembers the steps (lineage) that created each partition. If an executor dies, Spark re-runs only those stepsfor the lost partitions instead of restarting the whole job.
+Spark remembers the steps (lineage) that created each partition. If an executor dies, Spark re-runs only those steps for the lost partitions instead of restarting the whole job.
 
 ## Why Apache Spark?
 
@@ -28,7 +28,7 @@ Scale up means a bigger single machine; scale out means adding more normal machi
 “Monolithic” describes how an application is organized or deployed; “distributed” describes where and how its work runs. A single-machine Spark run (`local` mode) is possible, but does not provide cluster-scale parallelism.
 
 ## Spark compared with MapReduce
-MapReduce writes intermediate results to disk between every step. Spark keeps intermediate data in memorywhere it can, plans the whole job as one graph and optimises it before running.
+MapReduce writes intermediate results to disk between every step. Spark keeps intermediate data in memory where it can, plans the whole job as one graph and optimises it before running.
 
 Both Spark and Hadoop MapReduce can process data in parallel across a cluster. The main difference is the execution model:
 
