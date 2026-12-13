@@ -1,6 +1,6 @@
 # Chapter 1: Apache Spark Architecture and Fundamentals
 
-## What is Apache Spark? / Why Apache Spark? What problem does it solve?
+## What is Apache Spark?
 Apache Spark is an open source distributed processing engine. It splits the data into partition and process it in parallel across cluster in memory where possible with fault tolerance through lineage. Apache Spark is an unified computing engine and a set of libraries for parallel data processing on a computer cluster.
 
 Spark remembers the steps (lineage) that created each partition. If an executor dies, Spark re-runs only those stepsfor the lost partitions instead of restarting the whole job.
